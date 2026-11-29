@@ -30,3 +30,11 @@ BenchCraft is an evaluation tool that tells technical founders which AI model to
 - Technology stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Clerk, PostgreSQL + Drizzle ORM, OpenRouter via Vercel AI SDK, Vitest.
 - Team DSG2-Team01: Ly Yeakkhai (PO/SM & Lead), Soeurn Tola, Mak Khemara, Seat Sreylenn, Tho Vicheka.
 - Catalog data sources: Curated multi-tier catalog in `lib/catalog.ts` with OpenRouter pricing & routing.
+
+
+## Sprint 5 QA & Release Checklist (`BEN-48`)
+
+- [x] `dev` integration branch separated from `main` (Vercel production preserved)
+- [ ] Merge Sprint 5 PRs (`BEN-39` – `BEN-48`) into `dev`
+- [ ] Run `npm test` (Vitest) and `npm run build` on `dev` after final PR merge
+- [ ] Complete `BEN Sprint 5` in Jira and verify all ticket links
