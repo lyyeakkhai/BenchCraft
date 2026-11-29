@@ -18,3 +18,21 @@ BenchCraft is an AI model evaluation and right-sizing platform for technical fou
 - **Database:** PostgreSQL with Drizzle ORM (`drizzle/schema.ts`)
 - **LLM Gateway:** OpenRouter via Vercel AI SDK (`ai`, `@openrouter/ai-sdk-provider`)
 - **Testing:** Vitest
+
+## Local Setup
+
+```bash
+npm install
+npm run dev
+```
+
+Required environment variables (`.env`):
+- `DATABASE_URL` — PostgreSQL connection string
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` — Clerk auth keys
+- `OPENROUTER_API_KEY` — OpenRouter gateway key
+
+## Verification & Release Notes (Sprint 5)
+
+- **Unit Tests:** `npm test` (Vitest suites for intake, recommender, and LLM gateway)
+- **Production Build:** `npm run build`
+- **Team DSG2-Team01:** Ly Yeakkhai (PO/SM), Soeurn Tola, Mak Khemara, Seat Sreylenn, Tho Vicheka
