@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BenchCraft
 
-## Getting Started
+BenchCraft is an AI model evaluation and right-sizing platform for technical founders. Describe your business problem, upload reference documents (PDF, DOCX, CSV/Excel, Markdown, TXT), and BenchCraft runs an automated multi-model arena via OpenRouter to recommend the most cost-effective model with measured quality scores and monthly cost savings.
 
-First, run the development server:
+## Architecture & Pipeline
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. **Business Intake (`/dashboard/evaluations/new`):** Captures business context, constraints, and reference documents.
+2. **Domain Analysis & Scenario Generation (`lib/engine/intake.ts`):** Profiles the industry/task category and creates business-specific grading scenarios.
+3. **Candidate Selection & Parallel Arena (`lib/engine/selection.ts`, `lib/engine/arena.ts`):** Benchmarks candidate models from the curated catalog (`lib/catalog.ts`) across tiers.
+4. **LLM Judge & Deterministic Recommender (`lib/engine/judge.ts`, `lib/engine/recommender.ts`):** *"The LLM proposes, code decides"* — pure functions compute monthly cost, savings, and the final recommendation.
+5. **Executive Decision Report (`/dashboard/evaluations/[id]/report`):** Printable summary with top-3 comparison, rationale, and provider deployment links.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS 4, shadcn/ui, Recharts
+- **Auth:** Clerk (`@clerk/nextjs`)
+- **Database:** PostgreSQL with Drizzle ORM (`drizzle/schema.ts`)
+- **LLM Gateway:** OpenRouter via Vercel AI SDK (`ai`, `@openrouter/ai-sdk-provider`)
+- **Testing:** Vitest
