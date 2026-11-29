@@ -25,8 +25,8 @@ BenchCraft is an evaluation tool that tells technical founders which AI model to
 - Team: 5 members. Member 1 is Team Lead, Product Owner and Scrum Master.
 - Pitch: 5 minutes, presented as a start-up, with static screens to demo the problem and solution.
 
-## Open decisions
+## Resolved decisions (Sprint 5)
 
-- Technology stack (decide in Sprint 1).
-- Real names for team roles (Member 1 to 5 are placeholders).
-- Real model data sources for the catalog.
+- Technology stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Clerk, PostgreSQL + Drizzle ORM, OpenRouter via Vercel AI SDK, Vitest.
+- Team DSG2-Team01: Ly Yeakkhai (PO/SM & Lead), Soeurn Tola, Mak Khemara, Seat Sreylenn, Tho Vicheka.
+- Catalog data sources: Curated multi-tier catalog in `lib/catalog.ts` with OpenRouter pricing & routing.
